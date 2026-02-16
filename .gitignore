@@ -1,0 +1,59 @@
+# Виртуальное окружение
+
+venv/
+env/
+ENV/
+
+# Файлы с секретами и токенами
+
+.env
+.env.local
+.env.*.local
+*.env
+
+# База данных
+
+*.sqlite3
+*.db
+
+# Python кэш
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.dll
+*.egg
+*.egg-info
+dist/
+build/
+
+
+# Медиа файлы (загруженные пользователем)
+
+/media/
+/staticfiles/
+
+# Файлы IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Логи
+*.log
+logs/
+
+# Файлы с локальными настройками
+local_settings.py
+*.local.py
+
+# Архивы и временные файлы
+*.zip
+*.tar.gz
+*.rar
+*.bak
+*.tmp

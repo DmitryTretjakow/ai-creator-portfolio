@@ -1,0 +1,27 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Главная | Ai-Creator{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero__content">
+        <h1 class="hero__title">
+            <span class="hero__title-accent">AI</span> - это новое творчество
+        </h1>
+        <p class="hero__subtitle">
+            Исследую возможности искусственного интеллекта в дизайне,
+            искусстве и технологиях. Создаю инновационные проекты на стыке
+            креативности и алгоритмов.
+        </p>
+        <div class="hero__buttons">
+            <a href="{% url 'main:works' %}" class="btn btn--primary">
+                <span class="btn__text">Смотреть работы</span>
+                <span class="btn__icon">→</span>
+            </a>
+            <a href="{% url 'main:contacts' %}" class="btn btn--secondary">
+                <span class="btn__text">Связаться со мной</span>
+                <span class="btn__icon">✉</span>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,212 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Об авторе | Ai-Creator{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="about-page">
+    <!--Левый блок-->
+    <div class="about-left">
+        <h1 class="about-title">Обо мне</h1>
+        <div class="about-video-card">
+            <div class="video-card">
+                <!--Превью видео с кнопкой Play-->
+                <div class="video-thumbnail" onclick="playVideo(this)">
+                    <img src="/public/Ksu.jpg" 
+                        alt="Видео-резюме Ксении" 
+                        class="video-poster">
+                    <div class="play-button">
+                        <svg viewBox="0 0 24 24" width="64" height="64">
+                            <circle cx="12" cy="12" r="12" fill="rgba(102, 126, 234, 0.9)"/>
+                            <polygon points="10,8 16,12 10,16" fill="white"/>
+                        </svg>
+                    </div>
+                </div>
+                <!--Видео плеер (скрыт по умолчанию)-->
+                <video class="video-player" controls style="display: none;">
+                    <source src="/public/resume.mp4" type="video/mp4">
+                    Ваш браузер не поддерживает видео.
+                </video>
+                <p class="video-caption">Краткое видео о моем опыте в AI-разработке</p>
+            </div>
+        </div>
+        <div class="about-skills">
+            <h2 class="skills-title">Мои навыки</h2>
+            <div class="skills-grid">
+                <!--Нывак 1-->
+                <div class="skill-item">
+                     <div class="skill-info">
+                        <span class="skill-name">Ai-Image/Изображения</span>
+                        <span class="skill-percent">100%</span>
+                     </div>
+                     <div class="skill-bar">
+                        <div class="skill-progress" style="width: 100%;"></div>
+                     </div>
+                </div>
+
+                <!--Нывак 2-->
+                <div class="skill-item">
+                     <div class="skill-info">
+                        <span class="skill-name">Ai-Video/Видео</span>
+                        <span class="skill-percent">100%</span>
+                     </div>
+                     <div class="skill-bar">
+                        <div class="skill-progress" style="width: 100%;"></div>
+                     </div>
+                </div>
+                <!--Нывак 3-->
+                <div class="skill-item">
+                     <div class="skill-info">
+                        <span class="skill-name">Ai-Fonts/Шрифты</span>
+                        <span class="skill-percent">100%</span>
+                     </div>
+                     <div class="skill-bar">
+                        <div class="skill-progress" style="width: 100%;"></div>
+                     </div>
+                </div>
+                <!--Нывак 4-->
+                <div class="skill-item">
+                     <div class="skill-info">
+                        <span class="skill-name">Ai-Generation/Генерация</span>
+                        <span class="skill-percent">100%</span>
+                     </div>
+                     <div class="skill-bar">
+                        <div class="skill-progress" style="width: 100%;"></div>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Правый блок-->
+    <div class="about-right">
+        <!-- Описание автора -->
+        <div class="about-description">
+            <h2 class="description-title">Ксения — Ai-Creator</h2>
+            
+            <div class="description-content">
+                <p class="description-text">
+                    Привет! Меня зовут <span class="highlight">Ксения</span>, и я — 
+                    <span class="highlight">Ai-Creator</span>. Моя миссия — объединять 
+                    искусственный интеллект и творчество для создания уникальных проектов.
+                </p>
+                
+                <p class="description-text">
+                    Я исследую возможности нейросетей в дизайне, искусстве и технологиях. 
+                    Создаю инновационные решения, которые вдохновляют и удивляют. 
+                    В моих работах AI становится не просто инструментом, а настоящим 
+                    творческим партнёром.
+                </p>
+                
+                <h3 class="description-subtitle">Мои направления:</h3>
+                
+                <ul class="description-list">
+                    <li class="description-list-item">
+                        <span class="list-icon">🎨</span>
+                        <span><strong>AI-дизайн</strong> — генерация уникальных визуальных концепций, брендинг, иллюстрации с помощью Midjourney, DALL-E, Stable Diffusion</span>
+                    </li>
+                    <li class="description-list-item">
+                        <span class="list-icon">📸</span>
+                        <span><strong>Нейро-арт</strong> — создание художественных произведений на стыке технологий и искусства</span>
+                    </li>
+                    <li class="description-list-item">
+                        <span class="list-icon">💻</span>
+                        <span><strong>Веб-креатив</strong> — разработка сайтов и приложений с интеграцией AI-функций</span>
+                    </li>
+                    <li class="description-list-item">
+                        <span class="list-icon">✨</span>
+                        <span><strong>Креативные эксперименты</strong> — поиск новых форм самовыражения через AI</span>
+                    </li>
+                </ul>
+                
+                <div class="description-quote">
+                    <p class="quote-text">
+                        "Искусственный интеллект — это кисть, а я — художник. 
+                        Вместе мы создаём будущее"
+                    </p>
+                    <p class="quote-author">— Ксения, Ai-Creator</p>
+                </div>
+                
+                <div class="description-stats-mini">
+                    <div class="mini-stat">
+                        <span class="mini-stat-value">30+</span>
+                        <span class="mini-stat-label">проектов</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-value">2+</span>
+                        <span class="mini-stat-label">года с AI</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-stat-value">∞</span>
+                        <span class="mini-stat-label">креатива</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Блок с заказчиком на всю ширину-->
+<div class="clients-section">
+    <div class="container">
+        <!-- Блок с заказчиками -->
+        <div class="clients-section">
+            <div class="container">
+                <h2 class="clients-title">Мои заказчики</h2>
+                
+                <div class="clients-carousel">
+                    <button class="carousel-arrow carousel-arrow--prev" onclick="scrollClients(-1)">←</button>
+                    
+                    <div class="clients-track" id="clientsTrack">
+                        <!-- Карточка заказчика 1 -->
+                        <div class="client-card">
+                            <div class="client-avatar">
+                                <span class="avatar-text">ЯЗ</span>
+                            </div>
+                            <div class="client-info">
+                                <h3 class="client-name">Языковая школа</h3>
+                                <p class="client-company">«ЯзыкоЗайка»"</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Карточка заказчика 2 -->
+                        <div class="client-card">
+                            <div class="client-avatar">
+                                <span class="avatar-text">SZ</span>
+                            </div>
+                            <div class="client-info">
+                                <h3 class="client-name">SAZON</h3>
+                                <p class="client-company">Товары для здоровья «SAZON»"</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Карточка заказчика 3 -->
+                        <div class="client-card">
+                            <div class="client-avatar">
+                                <span class="avatar-text">BC</span>
+                            </div>
+                            <div class="client-info">
+                                <h3 class="client-name">«BODY CLUB»</h3>
+                                <p class="client-company">Женские фитнес клубы «BODY CLUB»</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="carousel-arrow carousel-arrow--next" onclick="scrollClients(1)">→</button>
+                </div>
+                
+                <!-- Индикаторы (точки) -->
+                <div class="carousel-dots" id="carouselDots">
+                    <span class="dot active" onclick="goToClient(0)"></span>
+                    <span class="dot" onclick="goToClient(1)"></span>
+                    <span class="dot" onclick="goToClient(2)"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

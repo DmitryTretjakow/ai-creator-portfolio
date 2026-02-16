@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ai-Creator | Творчество и технологии{% endblock %}</title>
+    <!-- Подключение статических файлов (CSS, JS) -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+    <link rel="icon" type="image/x-icon" href="{% static 'main/images/favicon.ico' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Шапка сайта (Header) -->
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <a href="{% url 'main:index' %}" class="logo">Ai - Creator</a>
+                <!-- Навигационное меню -->
+                 <nav class="nav">
+                    <a href="{% url 'main:index' %}" 
+                        class="nav__link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+                        Главная
+                    </a>
+                    <a href="{% url 'main:works' %}" 
+                        class="nav__link {% if request.resolver_match.url_name == 'works' %}active{% endif %}">
+                        Работы
+                    </a>
+                    <a href="{% url 'main:about' %}" 
+                        class="nav__link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+                        Об авторе
+                    </a>
+                    <a href="{% url 'main:contacts' %}" 
+                        class="nav__link {% if request.resolver_match.url_name == 'contacts' %}active{% endif %}">
+                        Контакты
+                    </a>
+                 </nav>
+
+                 <!--Кнопка бургер-меню-->
+                 <button class="menu-toggle" aria-label="Открыть меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                 </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основное содержимое будет здесь -->
+     <main class="main">
+            {% block content %}{% endblock %}
+    </main>
+
+     <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <!-- Левая часть: логотип и описание -->
+                 <div class="footer__about">
+                    <a href="{% url 'main:index' %}" class="footer__logo">Ai - Creator</a>
+                    <p class="footer__text">
+                        Искусственный интеллект и креативность.<br>
+                        Сделано с ❤️ и Django
+                    </p>
+                 </div>
+                 <!-- Правая часть: контакты -->
+                <div class="footer__contacts">
+                    <h3 class="footer__title">
+                        Связаться
+                    </h3>
+                    <ul class="footer__list">
+                        <li>Email: <a href="mailto:dy.tretjakow2023@gmail.com">dy.tretjakow2023@gmail.com</a></li>
+                        <li>Telegram: <a href="https://t.me/ksenystraw" target="_blank">@ksenystraw</a></li>
+                    </ul>
+                </div>
+                  <!-- Нижняя полоса: копирайт -->
+                <div class="footer__bottom">
+                    <p class="copyright">&copy; {% now "Y" %} Ai-Creator. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+     </footer>
+    <script src="{% static 'main/js/script.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

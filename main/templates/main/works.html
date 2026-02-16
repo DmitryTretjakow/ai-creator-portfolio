@@ -1,0 +1,183 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Работы | Ai-Creator{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/works.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="works-page">
+    <!-- Левый блок: 60% ширины -->
+    <div class="works-left">
+        <h1 class="works-title">Мои работы</h1>
+        
+        <!-- Фильтр по категориям -->
+        <div class="categories-filter">
+            <a href="?category=all" class="category-btn {% if not selected_category %}active{% endif %}">
+                Все работы
+            </a>
+            {% for category in categories %}
+            <a href="?category={{ category.slug }}" 
+               class="category-btn {% if selected_category.slug == category.slug %}active{% endif %}">
+                {{ category.name }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Сетка работ 3x3 -->
+        <div class="works-grid">
+            {% for work in works %}
+            <a href="?category={{ category_slug }}&work={{ work.id }}" class="work-card">
+                <div class="work-card__image">
+                    {% with media=work.media.first %}
+                        {% if media %}
+                            {% if media.media_type == 'image' %}
+                            <img src="{{ media.file.url }}" alt="{{ work.title }}">
+                            {% else %}
+                            {# Видео в карточке с потоковой передачей #}
+                            <video src="{% url 'main:stream_video' file_path=media.file.name %}" style="width: 100%; height: 100%; object-fit: cover;"></video>
+                            {% endif %}
+                        {% else %}
+                        <div class="work-image-placeholder" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <span>{{ work.title|slice:":2" }}</span>
+                        </div>
+                        {% endif %}
+                    {% endwith %}
+                </div>
+                <div class="work-card__content">
+                    <h3 class="work-card__title">{{ work.title }}</h3>
+                    <p class="work-card__description">{{ work.description|truncatechars:80 }}</p>
+                    <div class="work-card__stats">
+                        <span class="stat stat--views">👁 {{ work.views }}</span>
+                        <span class="stat stat--likes" onclick="likeWorkFromCard({{ work.id }}, this, event)">
+                            ❤ <span class="like-count">{{ work.likes }}</span>
+                        </span>
+                    </div>
+                </div>
+            </a>
+            {% empty %}
+            <p class="no-works">Пока нет работ в этой категории</p>
+            {% endfor %}
+        </div>
+
+        <!-- Пагинация -->
+        {% if works.has_other_pages %}
+        <div class="pagination">
+            {% if works.has_previous %}
+            <a href="?category={{ category_slug }}&page={{ works.previous_page_number }}" class="pagination__arrow">←</a>
+            {% endif %}
+            
+            <span class="pagination__current">{{ works.number }} / {{ works.paginator.num_pages }}</span>
+            
+            {% if works.has_next %}
+            <a href="?category={{ category_slug }}&page={{ works.next_page_number }}" class="pagination__arrow">→</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- Количество довольных заказчиков -->
+        <div class="happy-clients">
+            <div class="happy-clients__counter">{{ happy_clients_count }}</div>
+            <div class="happy-clients__text">довольных заказчиков</div>
+        </div>
+    </div>
+
+    <!-- Правый блок: 35% ширины -->
+    <div class="works-right">
+        {% if selected_work %}
+        <div class="work-detail">
+            <h2 class="work-detail__title">{{ selected_work.title }}</h2>
+            
+            <!-- КАРУСЕЛЬ В ПРАВОМ БЛОКЕ -->
+            {% with media_files=selected_work.media.all %}
+                {% if media_files %}
+                <div class="work-detail__carousel">
+                    <div class="carousel-container">
+                        {% for media in media_files %}
+                        <div class="carousel-slide {% if forloop.first %}active{% endif %}" onclick='openModal({{ forloop.counter0 }})'>
+                            {% if media.media_type == 'image' %}
+                            <img src="{{ media.file.url }}" alt="{{ media.title|default:selected_work.title }}">
+                            {% else %}
+                            {# Используем потоковый URL для видео #}
+                            <video src="{% url 'main:stream_video' file_path=media.file.name %}" 
+                                {% if media.thumbnail %}poster="{{ media.thumbnail.url }}"{% endif %} 
+                                controls 
+                                style="width: 100%; height: auto;">
+                            </video>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                        
+                        <!-- Кнопки навигации карусели -->
+                        {% if media_files|length > 1 %}
+                        <button class="carousel-btn prev" onclick="event.stopPropagation(); changeSlide(-1);">←</button>
+                        <button class="carousel-btn next" onclick="event.stopPropagation(); changeSlide(1);">→</button>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Индикаторы -->
+                    {% if media_files|length > 1 %}
+                    <div class="carousel-indicators">
+                        {% for media in media_files %}
+                        <button class="indicator {% if forloop.first %}active{% endif %}" onclick='goToSlide({{ forloop.counter0 }})'></button>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% else %}
+                <!-- Плейсхолдер, если нет медиа -->
+                <div class="work-detail__media-placeholder" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px; text-align: center; color: white; border-radius: 10px; cursor: pointer;" onclick="openModal(0)">
+                    <span style="font-size: 3rem;">🎨</span>
+                    <p>Нет превью</p>
+                </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Статистика -->
+            <div class="work-detail__stats">
+                <span class="stat stat--views">👁 <span id="view-count">{{ selected_work.views }}</span></span>
+                <span class="stat stat--likes" style="cursor: pointer;" onclick="likeWork({{ selected_work.id }})">
+                    ❤ <span id="like-count-{{ selected_work.id }}">{{ selected_work.likes }}</span>
+                </span>
+            </div>
+
+            <!-- Полное описание -->
+            <div class="work-detail__description">
+                {{ selected_work.full_description|default:selected_work.description|linebreaks }}
+            </div>
+
+            <!-- Навигация Предыдущая/Следующая -->
+            <div class="work-detail__navigation">
+                {% if prev_work %}
+                <a href="?category={{ category_slug }}&work={{ prev_work.id }}" class="nav-btn nav-btn--prev">← Предыдущая</a>
+                {% endif %}
+                {% if next_work %}
+                <a href="?category={{ category_slug }}&work={{ next_work.id }}" class="nav-btn nav-btn--next">Следующая →</a>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        <div class="work-detail-placeholder">
+            <p>Выберите работу для просмотра</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Модальное окно для просмотра медиа -->
+<div id="mediaModal" class="modal">
+    <span class="modal__close" onclick="closeModal()">&times;</span>
+    <div class="modal__content" id="modalContent"></div>
+    
+    <!-- Навигация модального окна -->
+    <div class="modal__navigation">
+        <button class="modal__nav modal__nav--prev" onclick="prevMedia()">←</button>
+        <button class="modal__nav modal__nav--next" onclick="nextMedia()">→</button>
+    </div>
+    
+    <!-- Индикатор модального окна (1/5) -->
+    <div class="modal__indicators"></div>
+</div>
+{% endblock %}
