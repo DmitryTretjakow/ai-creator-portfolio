@@ -22,7 +22,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-d=v60pf0i+4&2yznckal11@=6$c)i(=k-1h!7dhpq6*vbe+!lw'
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -117,20 +117,17 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 
 # Media files (user uploaded files)
-MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_URL = '/main/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'main')
 
 # Public files
 PUBLIC_URL = '/public/'
 PUBLIC_ROOT = os.path.join(BASE_DIR, 'public')
 
 STREAMING_VIDEO = True
-
-# Настройки для папки public
-PUBLIC_URL = '/public/'
-PUBLIC_ROOT = os.path.join(BASE_DIR, 'public')
 
 load_dotenv()
